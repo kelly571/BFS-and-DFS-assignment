@@ -1,0 +1,21 @@
+ALGORITHM BFS(Graph, start):
+    create empty queue Q
+    create set visited
+    mark start as visited
+    enqueue start into Q
+
+    WHILE Q is not empty:
+        current <- dequeue(Q)
+        process(current)
+        FOR each neighbor in Graph[current]:
+            IF neighbor not in visited:
+                mark neighbor as visited
+                enqueue neighbor into Q
+
+
+ALGORITHM DFS_Recursive(Graph, node, visited):
+    mark node as visited
+    process(node)
+    FOR each neighbor in Graph[node]:
+        IF neighbor not in visited:
+            DFS_Recursive(Graph, neighbor, visited)
